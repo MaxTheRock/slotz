@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b1ce6n3wc7gu"]
+
+[ext_resource type="Script" uid="uid://cjy0j646ciwfw" path="res://scenes/reward_info.gd" id="1_cnkfn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7bd6"]
+bg_color = Color(0.7735652, 0.5572425, 3.85046e-07, 1)
+
+[node name="RewardInfo" type="Control" unique_id=292197273]
+custom_minimum_size = Vector2(1000, 35)
+custom_maximum_size = Vector2(840, 35)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 294.0
+offset_bottom = -294.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cnkfn")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1724621835]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 35.0
+grow_horizontal = 2
+
+[node name="container" type="HBoxContainer" parent="PanelContainer" unique_id=1488701326]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/container" unique_id=1854748998]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s7bd6")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/container" unique_id=1364095033]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="title" type="Label" parent="PanelContainer/container/MarginContainer" unique_id=988247201]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "3 in a row!"
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/container" unique_id=1667379876]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="money_added" type="Label" parent="PanelContainer/container/MarginContainer2" unique_id=993650471]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "+$10"
+horizontal_alignment = 2
