@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://st67j5c35567"]
+
+[ext_resource type="AudioStream" uid="uid://cpcil01q5cy7x" path="res://audio/music/s_drums.wav" id="1_p07gy"]
+[ext_resource type="AudioStream" uid="uid://c5nxmunhpmvd4" path="res://audio/music/m_drums.wav" id="2_fb0y8"]
+[ext_resource type="AudioStream" uid="uid://7ya3b5gs75ae" path="res://audio/music/h_drums.wav" id="3_fkbch"]
+[ext_resource type="AudioStream" uid="uid://py5gqga3yvv2" path="res://audio/music/s_bass.wav" id="4_r6agn"]
+[ext_resource type="AudioStream" uid="uid://bigqdvdx5pgrl" path="res://audio/music/m_bass.wav" id="5_suxwa"]
+[ext_resource type="AudioStream" uid="uid://bw6sd3hy8hx1e" path="res://audio/music/h_bass.wav" id="6_r5t12"]
+[ext_resource type="AudioStream" uid="uid://dp44wl7a1rk3v" path="res://audio/music/s_chords.wav" id="7_l62sp"]
+[ext_resource type="AudioStream" uid="uid://7kc2xp2x11xj" path="res://audio/music/m_chords.wav" id="8_oxtdo"]
+[ext_resource type="Script" uid="uid://dsaf0d5cqflxs" path="res://scripts/music_manager.gd" id="9_fb0y8"]
+[ext_resource type="AudioStream" uid="uid://ex64skpeddv3" path="res://audio/music/h_chords.wav" id="9_fkbch"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_s7bd6"]
+stream_count = 9
+stream_0/stream = ExtResource("1_p07gy")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("2_fb0y8")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("3_fkbch")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("4_r6agn")
+stream_3/volume = 0.0
+stream_4/stream = ExtResource("5_suxwa")
+stream_4/volume = 0.0
+stream_5/stream = ExtResource("6_r5t12")
+stream_5/volume = 0.0
+stream_6/stream = ExtResource("7_l62sp")
+stream_6/volume = 0.0
+stream_7/stream = ExtResource("8_oxtdo")
+stream_7/volume = 0.0
+stream_8/stream = ExtResource("9_fkbch")
+stream_8/volume = 0.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=213896536]
+stream = SubResource("AudioStreamSynchronized_s7bd6")
+script = ExtResource("9_fb0y8")

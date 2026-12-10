@@ -15,6 +15,10 @@ run/main_scene="uid://c1rtn3o7ylw8l"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+MusicManager="*uid://st67j5c35567"
+
 [display]
 
 window/stretch/mode="canvas_items"

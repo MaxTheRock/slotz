@@ -1,10 +1,11 @@
 extends Control
 
 @onready var rarety_panel = $PanelContainer/container/PanelContainer
-@onready var title_box = $PanelContainer/container/MarginContainer/title
-@onready var added = $PanelContainer/container/MarginContainer2/money_added
+@onready var title_box = $PanelContainer/container/VBoxContainer/HBoxContainer/MarginContainer/title
+@onready var added = $PanelContainer/container/VBoxContainer/HBoxContainer/MarginContainer2/money_added
+@onready var description_label = %description
 
-func reward_detail_filler(rarety, title, amount):
+func reward_detail_filler(rarety, title, description ,amount):
 	var style = StyleBoxFlat.new()
 	if rarety == "common":
 		style.bg_color = Color("baabb0ff")
@@ -22,3 +23,4 @@ func reward_detail_filler(rarety, title, amount):
 	
 	title_box.text = title
 	added.text = "+$" + str(amount)
+	description_label.text = description

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b1ce6n3wc7gu"]
 
-[ext_resource type="Script" uid="uid://cjy0j646ciwfw" path="res://scenes/reward_info.gd" id="1_cnkfn"]
+[ext_resource type="Script" uid="uid://cjy0j646ciwfw" path="res://scripts/reward_info.gd" id="1_cnkfn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7bd6"]
 bg_color = Color(0.7735652, 0.5572425, 3.85046e-07, 1)
 
 [node name="RewardInfo" type="Control" unique_id=292197273]
-custom_minimum_size = Vector2(1000, 35)
-custom_maximum_size = Vector2(840, 35)
+custom_minimum_size = Vector2(1000, 50)
+custom_maximum_size = Vector2(840, 50)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ script = ExtResource("1_cnkfn")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 35.0
+offset_bottom = 46.5
 grow_horizontal = 2
 
 [node name="container" type="HBoxContainer" parent="PanelContainer" unique_id=1488701326]
@@ -33,25 +33,45 @@ custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s7bd6")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/container" unique_id=1364095033]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/container" unique_id=166691878]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/container/VBoxContainer" unique_id=778097654]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/container/VBoxContainer/HBoxContainer" unique_id=1364095033]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="title" type="Label" parent="PanelContainer/container/MarginContainer" unique_id=988247201]
+[node name="title" type="Label" parent="PanelContainer/container/VBoxContainer/HBoxContainer/MarginContainer" unique_id=988247201]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 25
 text = "3 in a row!"
 
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/container" unique_id=1667379876]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/container/VBoxContainer/HBoxContainer" unique_id=1667379876]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="money_added" type="Label" parent="PanelContainer/container/MarginContainer2" unique_id=993650471]
+[node name="money_added" type="Label" parent="PanelContainer/container/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=993650471]
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "+$10"
 horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/container/VBoxContainer" unique_id=1824865326]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = -8
+
+[node name="description" type="Label" parent="PanelContainer/container/VBoxContainer/MarginContainer" unique_id=672642670]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5629578, 0.56295776, 0.56295776, 1)
+theme_override_font_sizes/font_size = 12
+text = "This is the rewards description..."
