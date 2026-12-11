@@ -24,6 +24,10 @@ MusicManager="*uid://st67j5c35567"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="uid://bb8vmgjphbjbf"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -32,3 +36,4 @@ window/stretch/aspect="expand"
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bgt1xnk4m0lgl"]
+
+[ext_resource type="Shader" uid="uid://b70mwl134ctsi" path="res://shaders/curve.gdshader" id="1_p38aj"]
+
+[resource]
+shader = ExtResource("1_p38aj")
+shader_parameter/bow = -0.0029999763924999923
+shader_parameter/edge_bend = 0.0010000237974999715
+shader_parameter/wrap = 0.0

@@ -1,6 +1,166 @@
 [gd_scene format=3 uid="uid://b3bpd0yycoamg"]
 
+[ext_resource type="Script" uid="uid://dryf7fmft32fy" path="res://scenes/coin_grid_item.gd" id="1_4s2qb"]
+[ext_resource type="Texture2D" uid="uid://bcxoycryuxdxt" path="res://assets/coins.png" id="2_mt27d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abnnj"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsciu"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4sn0"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1ej0"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2bqy"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0t3w"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eot7v"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0slh"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l43yl"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vj4q"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgimm"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmmej"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17mwk"]
+atlas = ExtResource("2_mt27d")
+region = Rect2(256, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7bd6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abnnj")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsciu")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4sn0")
+}],
+"loop": 1,
+"name": &"10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1ej0")
+}],
+"loop": 1,
+"name": &"11",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2bqy")
+}],
+"loop": 1,
+"name": &"12",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0t3w")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eot7v")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0slh")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l43yl")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vj4q")
+}],
+"loop": 1,
+"name": &"6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgimm")
+}],
+"loop": 1,
+"name": &"7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmmej")
+}],
+"loop": 1,
+"name": &"8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17mwk")
+}],
+"loop": 1,
+"name": &"9",
+"speed": 5.0
+}]
 
 [node name="CoinGridItem" type="Control" unique_id=1683519952]
 custom_minimum_size = Vector2(97.8, 135.6)
@@ -14,6 +174,7 @@ offset_right = -1054.2
 offset_bottom = -511.4
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_4s2qb")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1606192803]
 layout_mode = 0
@@ -38,7 +199,10 @@ custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/VBoxContainer/image" unique_id=343519640]
+position = Vector2(46.999977, 36)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
+animation = &"0"
 
 [node name="rarety" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=943329856]
 layout_mode = 2
