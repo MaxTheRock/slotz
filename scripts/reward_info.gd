@@ -22,5 +22,8 @@ func reward_detail_filler(rarety, title, description ,amount):
 	rarety_panel.add_theme_stylebox_override("panel", style)
 	
 	title_box.text = title
-	added.text = "+$" + str(amount)
+	if amount == 0:
+		added.text = ""
+	else:
+		added.text = "+$" + str(amount)
 	description_label.text = description

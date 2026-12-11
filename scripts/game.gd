@@ -56,6 +56,25 @@ var icon_values = {
 	"coin": 5.0,
 }
 
+var rewards = {
+	"strawberry_jackpot": [100, "Strawberry Stampede!", "Five strawberries in a row.", "rare"],
+	"orange_jackpot": [100, "Orange Overload!", "Five oranges in a row.", "rare"],
+	"lightning_jackpot": [100, "Lightning Lineup!", "Five lightnings in a row.", "rare"],
+	"leaf_jackpot": [100, "Leafy Luck!", "Five leaf's in a row.", "epic"],
+	"hackclub_jackpot": [100, "Game Jam Winner!", "Five hackclub peeps in a row.", "epic"],
+	"diamond_jackpot": [100, "Diamond Dealer!", "Five diamond's in a row.", "legendary"],
+	"icelolly_jackpot": [100, "Irrisistable Ice Lolly!", "Five ice lolly's in a row.", "legendary"],
+	"poker_chips_jackpot": [100, "Huge Stake!", "Five poker chips in a row.", "legendary"],
+	"sevens_jackpot": [100, "Classic Win!", "Five seven's in a row.", "mythic"],
+	"spades_jackpot": [100, "Flush!", "Five spades in a row.", "mythic"],
+	"coins_jackpot": [100, "Collector's Wish!", "Five coins in a row.", "mythic"],
+	"four_of_a_kind": [50, "Four of a kind", "Four of the same icon.", "uncommon"],
+	"full_house": [30, "Full house", "Three of the same icon with two of the same icon.", "uncommon"],
+	"three_of_a_kind": [15, "Three of a kind", "Three of the same icon.", "uncommon"],
+	"two_pair": [10, "Two pair", "Two pairs of icons.", "common"],
+	"pair": [5, "Pair", "One pair of icons.", "common"],
+}
+
 func hide_lights():
 	light1.hide()
 	light2.hide()
@@ -143,113 +162,11 @@ func spin():
 			break
 
 func winning_handler(slot1, slot2, slot3, slot4, slot5):
-	# jackpots
-	if slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "1":
-		reward_info_spawner("rare", "Strawberry stampede!", "5 strawberries in a row.", 100)
+	var winning_string = winning_calculator(slot1, slot2, slot3, slot4, slot5)
+	if winning_string != "":
+		reward_info_spawner(rewards[winning_string][3], rewards[winning_string][1], rewards[winning_string][2], roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5)))
 		change_stress_by("prize", 1.0)
-		jackpots += 1
-		money += 100
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "2":
-		reward_info_spawner("rare", "Orange overload!", "5 oranges in a row.", 100)
-		change_stress_by("prize", 1.0)
-		jackpots += 1
-		money += 100
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "3":
-		reward_info_spawner("rare", "Lightning lineup!", "5 lightnings in a row.", 120)
-		change_stress_by("prize", 1.05)
-		jackpots += 1
-		money += 120
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "4":
-		reward_info_spawner("epic", "Leafy luck!", "5 leafs in a row.", 150)
-		change_stress_by("prize", 1.1)
-		jackpots += 1
-		money += 150
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "5":
-		reward_info_spawner("epic", "Game jam winner!", "5 hackclub peeps in a row.", 200)
-		change_stress_by("prize", 1.15)
-		jackpots += 1
-		money += 200
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "6":
-		reward_info_spawner("legendary", "Diamond dealer!", "5 diamonds in a row.", 300)
-		change_stress_by("prize", 1.2)
-		jackpots += 1
-		money += 300
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "7":
-		reward_info_spawner("legendary", "Irrisistable ice lolly!", "5 ice lolly's in a row.", 450)
-		change_stress_by("prize", 1.25)
-		jackpots += 1
-		money += 450
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "8":
-		reward_info_spawner("legendary", "Huge stake!", "5 poker chips in a row.", 650)
-		change_stress_by("prize", 1.4)
-		jackpots += 1
-		money += 650
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "9":
-		reward_info_spawner("mythic", "Classic win!", "5 seven's in a row.", 777)
-		change_stress_by("prize", 1.5)
-		jackpots += 1
-		money += 777
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "10":
-		reward_info_spawner("mythic", "Flush!", "5 spades in a row.", 999)
-		change_stress_by("prize", 1.5)
-		jackpots += 1
-		money += 999
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4 and slot4 == slot5 and slot5 == "coin":
-		reward_info_spawner("mythic", "Collector's wish!", "5 special coins in a row.", 5555)
-		change_stress_by("prize", 1.5)
-		jackpots += 1
-		money += 5555
-		show_lights(true,true,true,true,true)
-		
-	# middle different
-	elif slot1 == slot2 and slot2 == slot4 and slot4 == slot5 and slot5 != slot3:
-		reward_info_spawner("uncommon", "Imposter...", "1 anomaly in the centre slot.", 50 * most_valuable_slot_mult(slot1, slot2, 1, slot4, slot5))
-		change_stress_by("prize", 0.5)
-		money += 50 * most_valuable_slot_mult(slot1, slot2, 1, slot4, slot5)
-		show_lights(true,true,false,true,true)
-	
-	# 4 of a kind
-	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4:
-		reward_info_spawner("uncommon", "4 of a kind", "First 4 slots are the same, if only that last slot flipped one more time...", 50 * most_valuable_slot_mult(1, slot2, slot3, slot4, slot5))
-		change_stress_by("prize", 0.4)
-		money += 50 * most_valuable_slot_mult(1, slot2, slot3, slot4, slot5)
-		show_lights(true,true,true,true,false)
-	elif slot2 == slot3 and slot3 == slot4 and slot4 == slot5:
-		reward_info_spawner("uncommon", "4 of a kind", "Last 4 slots are the same, if only that first slot flipped one more time...", 50 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, 1))
-		change_stress_by("prize", 0.4)
-		money += 50 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, 1)
-		show_lights(false,true,true,true,true)
-	
-	# full house
-	elif slot1 == slot2 and slot2 == slot3 and slot4 == slot5:
-		reward_info_spawner("common", "Full house", "3 slots in order are the same along with 2 slots in order that are also the same.", 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
-		change_stress_by("prize", 0.2)
-		money += 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot2 and slot3 == slot4 and slot4 == slot5:
-		reward_info_spawner("common", "Full house", "2 slots in order are the same along with 3 slots in order that are also the same.", 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
-		change_stress_by("prize", 0.2)
-		money += 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot5 and slot2 == slot3 and slot3 == slot4:
-		reward_info_spawner("common", "Full house - Centre variation", "First and last slot are the same and the 3 slots in the middle are the same", 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
-		change_stress_by("prize", 0.2)
-		money += 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
-		show_lights(true,true,true,true,true)
-	elif slot1 == slot3 and slot3 == slot5 and slot2 == slot4:
-		reward_info_spawner("common", "Full house - Alternating variation", "Alternating pattern where the 1st, 3rd and last slots are the same and the 2nd and 4th slots are the same.", 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
-		change_stress_by("prize", 0.2)
-		money += 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
+		money += roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5))
 		show_lights(true,true,true,true,true)
 	
 	if slot3 == "coin":
@@ -330,4 +247,52 @@ func most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5):
 		var value = icon_values.get(str(slot), 1.0)
 		if value > current_most:
 			current_most = value
-	return roundi(current_most)
+	return current_most
+
+func winning_calculator(slot1, slot2, slot3, slot4, slot5):
+	var slots = [slot1, slot2, slot3, slot4, slot5]
+	var counts = {}
+	for slot in slots:
+		if counts.has(slot):
+			counts[slot] += 1
+		else:
+			counts[slot] = 1
+	
+	var amounts = counts.values()
+	amounts.sort()
+	amounts.reverse()
+	if amounts == [5]:
+		jackpots += 1
+		if slot1 == "1":
+			return "strawberry_jackpot"
+		elif slot1 == "2":
+			return "orange_jackpot"
+		elif slot1 == "3":
+			return "lightning_jackpot"
+		elif slot1 == "4":
+			return "leaf_jackpot"
+		elif slot1 == "5":
+			return "hackclub_jackpot"
+		elif slot1 == "6":
+			return "diamond_jackpot"
+		elif slot1 == "7":
+			return "icelolly_jackpot"
+		elif slot1 == "8":
+			return "poker_chips_jackpot"
+		elif slot1 == "9":
+			return "sevens_jackpot"
+		elif slot1 == "10":
+			return "spades_jackpot"
+		elif slot1 == "coin":
+			return "coins_jackpot"
+	elif amounts == [4,1]:
+		return "four_of_a_kind"
+	elif amounts == [3,2]:
+		return "full_house"
+	elif amounts == [3,1,1]:
+		return "three_of_a_kind"
+	elif amounts == [2,2,1]:
+		return "two_pair"
+	elif amounts == [2,1,1,1]:
+		return "pair"
+	return ""
