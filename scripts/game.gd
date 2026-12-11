@@ -42,6 +42,20 @@ var coins = {
 	12: ["Compass", 5],
 }
 
+var icon_values = {
+	"1": 1.0,
+	"2": 1.0,
+	"3": 1.2,
+	"4": 1.5,
+	"5": 2.0,
+	"6": 2.5,
+	"7": 3.5,
+	"8": 5.0,
+	"9": 7.0,
+	"10": 9.0,
+	"coin": 5.0,
+}
+
 func hide_lights():
 	light1.hide()
 	light2.hide()
@@ -199,43 +213,43 @@ func winning_handler(slot1, slot2, slot3, slot4, slot5):
 		
 	# middle different
 	elif slot1 == slot2 and slot2 == slot4 and slot4 == slot5 and slot5 != slot3:
-		reward_info_spawner("uncommon", "Imposter...", "1 anomaly in the centre slot.", 50)
+		reward_info_spawner("uncommon", "Imposter...", "1 anomaly in the centre slot.", 50 * most_valuable_slot_mult(slot1, slot2, 1, slot4, slot5))
 		change_stress_by("prize", 0.5)
-		money += 50
+		money += 50 * most_valuable_slot_mult(slot1, slot2, 1, slot4, slot5)
 		show_lights(true,true,false,true,true)
 	
 	# 4 of a kind
 	elif slot1 == slot2 and slot2 == slot3 and slot3 == slot4:
-		reward_info_spawner("uncommon", "4 of a kind", "First 4 slots are the same, if only that last slot flipped one more time...", 50)
+		reward_info_spawner("uncommon", "4 of a kind", "First 4 slots are the same, if only that last slot flipped one more time...", 50 * most_valuable_slot_mult(1, slot2, slot3, slot4, slot5))
 		change_stress_by("prize", 0.4)
-		money += 50
+		money += 50 * most_valuable_slot_mult(1, slot2, slot3, slot4, slot5)
 		show_lights(true,true,true,true,false)
 	elif slot2 == slot3 and slot3 == slot4 and slot4 == slot5:
-		reward_info_spawner("uncommon", "4 of a kind", "Last 4 slots are the same, if only that first slot flipped one more time...", 50)
+		reward_info_spawner("uncommon", "4 of a kind", "Last 4 slots are the same, if only that first slot flipped one more time...", 50 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, 1))
 		change_stress_by("prize", 0.4)
-		money += 50
+		money += 50 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, 1)
 		show_lights(false,true,true,true,true)
 	
 	# full house
 	elif slot1 == slot2 and slot2 == slot3 and slot4 == slot5:
-		reward_info_spawner("common", "Full house", "3 slots in order are the same along with 2 slots in order that are also the same.", 5)
+		reward_info_spawner("common", "Full house", "3 slots in order are the same along with 2 slots in order that are also the same.", 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
 		change_stress_by("prize", 0.2)
-		money += 5
+		money += 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
 		show_lights(true,true,true,true,true)
 	elif slot1 == slot2 and slot3 == slot4 and slot4 == slot5:
-		reward_info_spawner("common", "Full house", "2 slots in order are the same along with 3 slots in order that are also the same.", 5)
+		reward_info_spawner("common", "Full house", "2 slots in order are the same along with 3 slots in order that are also the same.", 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
 		change_stress_by("prize", 0.2)
-		money += 5
+		money += 5 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
 		show_lights(true,true,true,true,true)
 	elif slot1 == slot5 and slot2 == slot3 and slot3 == slot4:
-		reward_info_spawner("common", "Full house - Centre variation", "First and last slot are the same and the 3 slots in the middle are the same", 4)
+		reward_info_spawner("common", "Full house - Centre variation", "First and last slot are the same and the 3 slots in the middle are the same", 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
 		change_stress_by("prize", 0.2)
-		money += 4
+		money += 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
 		show_lights(true,true,true,true,true)
 	elif slot1 == slot3 and slot3 == slot5 and slot2 == slot4:
-		reward_info_spawner("common", "Full house - Alternating variation", "Alternating pattern where the 1st, 3rd and last slots are the same and the 2nd and 4th slots are the same.", 4)
+		reward_info_spawner("common", "Full house - Alternating variation", "Alternating pattern where the 1st, 3rd and last slots are the same and the 2nd and 4th slots are the same.", 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5))
 		change_stress_by("prize", 0.2)
-		money += 4
+		money += 4 * most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5)
 		show_lights(true,true,true,true,true)
 	
 	if slot3 == "coin":
@@ -309,3 +323,11 @@ func lever_ping_pong():
 	await %slotsprite.animation_finished
 	%slotsprite.play_backwards("default")
 	%slotsprite.frame = %slotsprite.sprite_frames.get_frame_count("default") - 2
+
+func most_valuable_slot_mult(slot1, slot2, slot3, slot4, slot5):
+	var current_most = 1.0
+	for slot in [slot1, slot2, slot3, slot4, slot5]:
+		var value = icon_values.get(str(slot), 1.0)
+		if value > current_most:
+			current_most = value
+	return roundi(current_most)
