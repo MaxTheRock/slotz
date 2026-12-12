@@ -18,12 +18,18 @@ func reward_detail_filler(rarety, title, description ,amount):
 	elif rarety == "legendary":
 		style.bg_color = Color("dfc10dff")
 	elif rarety == "mythic":
-		style.bg_color = Color("c22d16ff")
+		style.bg_color = Color("b43313ff")
+	elif rarety == "red":
+		style.bg_color = Color("ff1e22ff")
 	rarety_panel.add_theme_stylebox_override("panel", style)
 	
 	title_box.text = title
 	if amount == 0:
 		added.text = ""
+	elif amount < 0:
+		added.text = "-$" + str(-amount)
+		added.add_theme_color_override("font_color", Color.LIGHT_CORAL)
 	else:
 		added.text = "+$" + str(amount)
+
 	description_label.text = description

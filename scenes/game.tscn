@@ -4,13 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://b3bpd0yycoamg" path="res://scenes/coin_grid_item.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://b1ce6n3wc7gu" path="res://scenes/reward_info.tscn" id="3_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://ve71nrnw38d2" path="res://assets/background.png" id="4_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://cg4pk620jev10" path="res://scenes/powerup_item.tscn" id="4_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://ke5p4r4fqqtb" path="res://assets/slotmachine.png" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://v7bx01d4kttj" path="res://scenes/powerup_using_item.tscn" id="5_e1j6l"]
 [ext_resource type="Texture2D" uid="uid://bldu1n0awb7u8" path="res://slot_types.png" id="5_iywne"]
 [ext_resource type="Material" uid="uid://bgt1xnk4m0lgl" path="res://shaders/curve.tres" id="5_u5sy4"]
 [ext_resource type="FontFile" uid="uid://bb8vmgjphbjbf" path="res://fonts/determination.ttf" id="6_p57ef"]
 [ext_resource type="Texture2D" uid="uid://cq61g76p70r1n" path="res://assets/light_on1.png" id="6_vtaks"]
 [ext_resource type="Shader" uid="uid://b70mwl134ctsi" path="res://shaders/curve.gdshader" id="7_gee14"]
+[ext_resource type="Texture2D" uid="uid://iw301n5t3fg6" path="res://assets/powers.png" id="9_264po"]
 [ext_resource type="Texture2D" uid="uid://d0v8hb6n4p6vl" path="res://assets/crank_meter_inside.png" id="11_dinhu"]
+[ext_resource type="Texture2D" uid="uid://dct876m8wcme" path="res://assets/blue_light.png" id="11_pl11u"]
+[ext_resource type="Texture2D" uid="uid://b62nuf6rv4qmc" path="res://assets/blank.png" id="12_bhx41"]
 [ext_resource type="Texture2D" uid="uid://cjy5ctfnskv0m" path="res://assets/crank_meter.png" id="12_kvuet"]
 [ext_resource type="Texture2D" uid="uid://cui7yb6tf2c43" path="res://assets/coin_album_button.png" id="13_ir15t"]
 [ext_resource type="Texture2D" uid="uid://kxv28s3otmkw" path="res://assets/close_button.png" id="13_ssvqc"]
@@ -18,6 +23,9 @@
 [ext_resource type="Texture2D" uid="uid://k5xaneif1y0d" path="res://assets/coin_album_button_pressed.png" id="14_ca42v"]
 [ext_resource type="Texture2D" uid="uid://n6cup147l26c" path="res://assets/close_button_pressed.png" id="15_1kice"]
 [ext_resource type="Texture2D" uid="uid://bjwnty6xo1wp1" path="res://assets/coin_album_button_hovered.png" id="15_rysoc"]
+[ext_resource type="Texture2D" uid="uid://qaws51pgesve" path="res://assets/auto_button_1.png" id="20_37s47"]
+[ext_resource type="Texture2D" uid="uid://bim2wrvtkf5ty" path="res://assets/auto_button_4.png" id="21_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://es6jq3dpny0v" path="res://assets/auto_button_2.png" id="22_e1j6l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ir15t"]
 atlas = ExtResource("4_iywne")
@@ -59,6 +67,45 @@ animations = [{
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1kice"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sgl2t"]
+atlas = ExtResource("11_pl11u")
+region = Rect2(0, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wljb1"]
+atlas = ExtResource("12_bhx41")
+region = Rect2(0, 0, 2, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qouja"]
+atlas = ExtResource("6_vtaks")
+region = Rect2(0, 0, 2, 2)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5iwc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sgl2t")
+}],
+"loop": 1,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wljb1")
+}],
+"loop": 1,
+"name": &"h",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qouja")
+}],
+"loop": 1,
+"name": &"red",
+"speed": 5.0
+}]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_lbhrr"]
 atlas = ExtResource("5_iywne")
 region = Rect2(0, 0, 32, 32)
@@ -99,9 +146,49 @@ region = Rect2(224, 0, 32, 32)
 atlas = ExtResource("5_iywne")
 region = Rect2(256, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1kice"]
+atlas = ExtResource("9_264po")
+region = Rect2(0, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_trtic"]
 atlas = ExtResource("5_iywne")
 region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5newe"]
+atlas = ExtResource("9_264po")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37s47"]
+atlas = ExtResource("9_264po")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1j6l"]
+atlas = ExtResource("9_264po")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt5mj"]
+atlas = ExtResource("9_264po")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pl11u"]
+atlas = ExtResource("9_264po")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhx41"]
+atlas = ExtResource("9_264po")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnb83"]
+atlas = ExtResource("9_264po")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sww3w"]
+atlas = ExtResource("9_264po")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_suyxu"]
+atlas = ExtResource("9_264po")
+region = Rect2(288, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7bd6"]
 animations = [{
@@ -187,10 +274,90 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1kice")
+}],
+"loop": 1,
+"name": &"bomb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_trtic")
 }],
 "loop": 1,
 "name": &"coin",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5newe")
+}],
+"loop": 1,
+"name": &"double",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37s47")
+}],
+"loop": 1,
+"name": &"eleven",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1j6l")
+}],
+"loop": 1,
+"name": &"lock",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt5mj")
+}],
+"loop": 1,
+"name": &"pickpocket",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pl11u")
+}],
+"loop": 1,
+"name": &"recycle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhx41")
+}],
+"loop": 1,
+"name": &"snake",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnb83")
+}],
+"loop": 1,
+"name": &"swap",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sww3w")
+}],
+"loop": 1,
+"name": &"triple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_suyxu")
+}],
+"loop": 1,
+"name": &"upgrade",
 "speed": 5.0
 }]
 
@@ -226,6 +393,36 @@ shader_parameter/bow = 0.00300002389249998
 shader_parameter/edge_bend = 0.00100002379749997
 shader_parameter/wrap = 0.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s7bd6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ls0ps"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i5iwc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8uyo1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2movd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_shqyn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k6t0h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3pe22"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y0cyp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6t6is"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_738hu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_53blj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pirmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eetrj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v5hoi"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
 bg_color = Color(0.8175212, 0.81752133, 0.8175211, 1)
 
@@ -239,6 +436,8 @@ grow_vertical = 2
 script = ExtResource("1_yqjtg")
 coin_item_scene = ExtResource("2_lnu2h")
 reward_scene = ExtResource("3_lbhrr")
+powerup_item_scene = ExtResource("4_bt5mj")
+mini_icon_scene = ExtResource("5_e1j6l")
 
 [node name="ParallaxLayer" type="Parallax2D" parent="." unique_id=2084667588]
 repeat_size = Vector2(512, 512)
@@ -272,6 +471,19 @@ grow_vertical = 2
 [node name="SlotControl" type="Control" parent="Slot" unique_id=947389346]
 layout_mode = 2
 
+[node name="AutoButton" type="TextureButton" parent="Slot/SlotControl" unique_id=190155172]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 347.0
+offset_top = 223.0
+offset_right = 379.0
+offset_bottom = 239.0
+scale = Vector2(4, 4)
+toggle_mode = true
+texture_normal = ExtResource("20_37s47")
+texture_pressed = ExtResource("21_bt5mj")
+texture_hover = ExtResource("22_e1j6l")
+
 [node name="slotsprite" type="AnimatedSprite2D" parent="Slot/SlotControl" unique_id=1362299808]
 unique_name_in_owner = true
 position = Vector2(8, 49)
@@ -294,18 +506,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_1kice")
 
-[node name="light" type="Sprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot1" unique_id=532817301]
-visible = false
+[node name="light" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot1" unique_id=926914900]
 position = Vector2(72, 4)
 scale = Vector2(4, 4)
-texture = ExtResource("6_vtaks")
+sprite_frames = SubResource("SpriteFrames_i5iwc")
+animation = &"h"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot1" unique_id=1369478647]
 material = ExtResource("5_u5sy4")
 position = Vector2(68, 83)
-scale = Vector2(3.96875, 3.96875)
+scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
-animation = &"coin"
+animation = &"10"
 
 [node name="slot2" type="PanelContainer" parent="Slot/SlotControl/PanelContainer/HBoxContainer" unique_id=743375052]
 layout_mode = 2
@@ -315,15 +527,15 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_5newe")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot2" unique_id=572928927]
 material = SubResource("ShaderMaterial_0tnpc")
 position = Vector2(65, 83)
-scale = Vector2(3.96875, 3.96875)
+scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
-animation = &"coin"
+animation = &"9"
 
-[node name="light" type="Sprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot2" unique_id=646727035]
-visible = false
+[node name="light" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot2" unique_id=760777573]
 position = Vector2(71, 4)
 scale = Vector2(4, 4)
-texture = ExtResource("6_vtaks")
+sprite_frames = SubResource("SpriteFrames_i5iwc")
+animation = &"h"
 
 [node name="slot3" type="PanelContainer" parent="Slot/SlotControl/PanelContainer/HBoxContainer" unique_id=809292016]
 layout_mode = 2
@@ -333,15 +545,15 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_37s47")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot3" unique_id=218667317]
 material = SubResource("ShaderMaterial_vtaks")
 position = Vector2(68, 83)
-scale = Vector2(3.96875, 3.96875)
+scale = Vector2(3.6, 3.6)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
 animation = &"coin"
 
-[node name="light" type="Sprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot3" unique_id=1690552608]
-visible = false
+[node name="light" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot3" unique_id=1066053112]
 position = Vector2(69, 4)
 scale = Vector2(4, 4)
-texture = ExtResource("6_vtaks")
+sprite_frames = SubResource("SpriteFrames_i5iwc")
+animation = &"blue"
 
 [node name="slot4" type="PanelContainer" parent="Slot/SlotControl/PanelContainer/HBoxContainer" unique_id=388738068]
 layout_mode = 2
@@ -351,15 +563,15 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_bt5mj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot4" unique_id=1188271181]
 material = SubResource("ShaderMaterial_kvpfn")
 position = Vector2(74, 81)
-scale = Vector2(3.96875, 3.96875)
+scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
-animation = &"coin"
+animation = &"9"
 
-[node name="light" type="Sprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot4" unique_id=2136027603]
-visible = false
+[node name="light" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot4" unique_id=1817634466]
 position = Vector2(68, 4)
 scale = Vector2(4, 4)
-texture = ExtResource("6_vtaks")
+sprite_frames = SubResource("SpriteFrames_i5iwc")
+animation = &"blue"
 
 [node name="slot5" type="PanelContainer" parent="Slot/SlotControl/PanelContainer/HBoxContainer" unique_id=1354013740]
 layout_mode = 2
@@ -369,15 +581,15 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_e1j6l")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot5" unique_id=2035990208]
 material = SubResource("ShaderMaterial_dinhu")
 position = Vector2(70, 83)
-scale = Vector2(3.96875, 3.96875)
+scale = Vector2(3.5, 3.5)
 sprite_frames = SubResource("SpriteFrames_s7bd6")
-animation = &"coin"
+animation = &"10"
 
-[node name="light" type="Sprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot5" unique_id=914609779]
-visible = false
+[node name="light" type="AnimatedSprite2D" parent="Slot/SlotControl/PanelContainer/HBoxContainer/slot5" unique_id=1807671087]
 position = Vector2(70, 4)
 scale = Vector2(4, 4)
-texture = ExtResource("6_vtaks")
+sprite_frames = SubResource("SpriteFrames_i5iwc")
+animation = &"blue"
 
 [node name="spin_button" type="Button" parent="Slot/SlotControl" unique_id=1454525063]
 layout_mode = 0
@@ -425,6 +637,135 @@ offset_top = -314.0
 offset_right = -537.0
 offset_bottom = -274.0
 
+[node name="powerup_using_container" type="VBoxContainer" parent="Slot/SlotControl" unique_id=1778027084]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 206.0
+offset_top = -249.0
+offset_right = 210.0
+offset_bottom = -157.0
+
+[node name="slot1_select" type="Button" parent="Slot/SlotControl" unique_id=1006758552]
+layout_mode = 0
+offset_left = -372.0
+offset_top = -91.0
+offset_right = -255.0
+offset_bottom = 22.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_s7bd6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ls0ps")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_i5iwc")
+
+[node name="slot2_select" type="Button" parent="Slot/SlotControl" unique_id=766861981]
+layout_mode = 0
+offset_left = -232.0
+offset_top = -89.0
+offset_right = -115.0
+offset_bottom = 24.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8uyo1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2movd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_shqyn")
+
+[node name="slot3_select" type="Button" parent="Slot/SlotControl" unique_id=1623205433]
+layout_mode = 0
+offset_left = -88.0
+offset_top = -89.0
+offset_right = 29.0
+offset_bottom = 24.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k6t0h")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3pe22")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y0cyp")
+
+[node name="slot4_select" type="Button" parent="Slot/SlotControl" unique_id=2079282847]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -90.0
+offset_right = 171.0
+offset_bottom = 23.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6t6is")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_738hu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_53blj")
+
+[node name="slot5_select" type="Button" parent="Slot/SlotControl" unique_id=1241366505]
+layout_mode = 0
+offset_left = 193.0
+offset_top = -88.0
+offset_right = 310.0
+offset_bottom = 25.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pirmx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eetrj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_v5hoi")
+
+[node name="select_focus" type="Control" parent="Slot/SlotControl" unique_id=1117115787]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Slot/SlotControl/select_focus" unique_id=1334540695]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -1359.0
+offset_top = -889.0
+offset_right = -389.0
+offset_bottom = 1142.0
+grow_vertical = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="Slot/SlotControl/select_focus" unique_id=1875869872]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 330.0
+offset_top = -900.0
+offset_right = 1223.0
+offset_bottom = 1307.0
+grow_vertical = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="Slot/SlotControl/select_focus" unique_id=922911270]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -389.0
+offset_top = -888.0
+offset_right = 330.0
+offset_bottom = -132.0
+grow_vertical = 2
+
+[node name="PanelContainer4" type="PanelContainer" parent="Slot/SlotControl/select_focus" unique_id=379015946]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = 54.0
+offset_right = 330.0
+offset_bottom = 1327.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Slot/SlotControl/select_focus" unique_id=289254776]
+layout_mode = 0
+offset_left = -121.0
+offset_top = -152.0
+offset_right = 132.0
+offset_bottom = -130.0
+text = "Select one reel below: "
+
+[node name="confirm_lock" type="Button" parent="Slot/SlotControl/select_focus" unique_id=1017597002]
+layout_mode = 0
+offset_left = -101.0
+offset_top = 60.0
+offset_right = 42.0
+offset_bottom = 114.0
+theme_override_font_sizes/font_size = 25
+text = "Confirm"
+
 [node name="crank_meter" type="Control" parent="." unique_id=1384266402]
 layout_mode = 1
 anchors_preset = 9
@@ -452,6 +793,7 @@ scale = Vector2(4, 4)
 texture = ExtResource("12_kvuet")
 
 [node name="coin_base" type="CenterContainer" parent="." unique_id=1660766416]
+visible = false
 z_as_relative = false
 layout_mode = 1
 anchors_preset = 15
@@ -533,7 +875,73 @@ texture_normal = ExtResource("13_ir15t")
 texture_pressed = ExtResource("15_rysoc")
 texture_hover = ExtResource("14_ca42v")
 
+[node name="powerup_inventory" type="Control" parent="." unique_id=2090475271]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="powerup_inventory" unique_id=1319748060]
+layout_mode = 0
+offset_left = -113.0
+offset_top = -171.0
+offset_right = 40.0
+offset_bottom = 217.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="powerup_inventory/PanelContainer" unique_id=95575335]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="powerup_inventory/PanelContainer/VBoxContainer" unique_id=1141170542]
+layout_mode = 2
+text = "Powerups!"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="powerup_inventory/PanelContainer/VBoxContainer" unique_id=1727430209]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="powerup_container" type="VBoxContainer" parent="powerup_inventory/PanelContainer/VBoxContainer/ScrollContainer" unique_id=59666809]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="tooltip" type="PanelContainer" parent="." unique_id=2010040413]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 398.0
+offset_bottom = 115.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="tooltip" unique_id=1109847969]
+layout_mode = 2
+
+[node name="tooltip_title" type="Label" parent="tooltip/VBoxContainer" unique_id=1120021760]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="tooltip_description" type="Label" parent="tooltip/VBoxContainer" unique_id=1647575707]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 2
+
 [connection signal="timeout" from="StressTimer" to="." method="_on_stress_timer_timeout"]
+[connection signal="toggled" from="Slot/SlotControl/AutoButton" to="." method="_on_auto_button_toggled"]
 [connection signal="pressed" from="Slot/SlotControl/spin_button" to="." method="_on_spin_button_pressed"]
+[connection signal="pressed" from="Slot/SlotControl/slot1_select" to="." method="_on_slot_1_select_pressed"]
+[connection signal="pressed" from="Slot/SlotControl/slot2_select" to="." method="_on_slot_2_select_pressed"]
+[connection signal="pressed" from="Slot/SlotControl/slot3_select" to="." method="_on_slot_3_select_pressed"]
+[connection signal="pressed" from="Slot/SlotControl/slot4_select" to="." method="_on_slot_4_select_pressed"]
+[connection signal="pressed" from="Slot/SlotControl/slot5_select" to="." method="_on_slot_5_select_pressed"]
+[connection signal="pressed" from="Slot/SlotControl/select_focus/confirm_lock" to="." method="_on_confirm_lock_pressed"]
 [connection signal="pressed" from="coin_base/Control/popup_close" to="." method="_on_popup_close_pressed"]
 [connection signal="pressed" from="popup_button" to="." method="_on_popup_button_pressed"]

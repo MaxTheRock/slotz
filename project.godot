@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 MusicManager="*uid://st67j5c35567"
+Game="*uid://cq3el1ga6ygu3"
 
 [display]
 

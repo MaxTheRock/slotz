@@ -16,8 +16,13 @@ extends Control
 @onready var reward_notice_container = %reward_container
 @export var coin_item_scene: PackedScene
 @export var reward_scene: PackedScene
+@export var powerup_item_scene: PackedScene
+@export var mini_icon_scene: PackedScene
 @onready var luck_mult_label = $coin_base/Control/luck_mult
 @onready var crank_bar = $crank_meter/TextureProgressBar
+@onready var tooltip = %tooltip
+@onready var tooltip_title = %tooltip_title
+@onready var tooltip_description = %tooltip_description
 
 var money = 100
 var currently_spinning = false
@@ -27,6 +32,16 @@ var prize_stress = 0.0 # 0 to 3
 var left_till_powerup = 11
 var luck = 1
 var unlocked_coins = []
+var powerups_loaded = []
+var double_mult = 1
+var triple_mult = 1
+var triple_activated = false
+var select_lock = false
+var select_reroll = false
+var selected_to_lock = []
+var reels_locked = []
+var total_triples = 0
+var higher_ranked = false
 var coins = {
 	1: ["Mystery", 0.5],
 	2: ["JAM", 0.5],
@@ -56,6 +71,21 @@ var icon_values = {
 	"coin": 5.0,
 }
 
+var powers = {
+	"good": ["double", "lock", "recycle", "swap", "eleven", "triple", "upgrade"],
+	"bad": ["bomb", "snake", "pickpocket"],
+}
+
+var power_descriptions = {
+	"double": "Get double the prize money from your next roll.",
+	"lock": "Lock a reel of your choice for one turn.",
+	"recycle": "Re-roll one reel of your choice.",
+	"swap": "Swaps this powerup with another random one.",
+	"eleven": "Automatically make the bar rise to 11 to get your lucky spin.",
+	"triple": "Any slot formation involving three of a kind gets a multiplied earning of x3",
+	"upgrade": "Use higher ranked icons for one turn.",
+}
+
 var rewards = {
 	"strawberry_jackpot": [100, "Strawberry Stampede!", "Five strawberries in a row.", "rare"],
 	"orange_jackpot": [100, "Orange Overload!", "Five oranges in a row.", "rare"],
@@ -68,33 +98,35 @@ var rewards = {
 	"sevens_jackpot": [100, "Classic Win!", "Five seven's in a row.", "mythic"],
 	"spades_jackpot": [100, "Flush!", "Five spades in a row.", "mythic"],
 	"coins_jackpot": [100, "Collector's Wish!", "Five coins in a row.", "mythic"],
-	"four_of_a_kind": [50, "Four of a kind", "Four of the same icon.", "uncommon"],
-	"full_house": [30, "Full house", "Three of the same icon with two of the same icon.", "uncommon"],
-	"three_of_a_kind": [15, "Three of a kind", "Three of the same icon.", "uncommon"],
-	"two_pair": [10, "Two pair", "Two pairs of icons.", "common"],
-	"pair": [5, "Pair", "One pair of icons.", "common"],
+	"four_of_a_kind": [30, "Four of a kind", "Four of the same icon.", "uncommon"],
+	"full_house": [12, "Full house", "Three of the same icon with two of the same icon.", "uncommon"],
+	"three_of_a_kind": [7, "Three of a kind", "Three of the same icon.", "uncommon"],
+	"two_pair": [5, "Two pair", "Two pairs of icons.", "common"],
+	"pair": [1, "Pair", "One pair of icons.", "common"],
 }
 
 func hide_lights():
-	light1.hide()
-	light2.hide()
-	light3.hide()
-	light4.hide()
-	light5.hide()
+	light1.play("h")
+	light2.play("h")
+	light3.play("h")
+	light4.play("h")
+	light5.play("h")
 
 func show_lights(_1,_2,_3,_4,_5):
-	light1.visible = _1
-	light2.visible = _2
-	light3.visible = _3
-	light4.visible = _4
-	light5.visible = _5
+	light1.play(_1)
+	light2.play(_2)
+	light3.play(_3)
+	light4.play(_4)
+	light5.play(_5)
 
 func _ready():
+	%select_focus.hide()
 	hide_lights()
 	MusicManager.set_music_state(1, 0)
 	popup.hide()
 	generate_coin_album()
 	crank_bar.value = (11 - left_till_powerup) * 10 - 5
+	tooltip.hide()
 
 func _process(delta: float) -> void:
 	money_label.text = "Money: $%s" % money
@@ -122,6 +154,14 @@ func spin():
 	change_stress_by("click", 0.5)
 	left_till_powerup -= 1
 	currently_spinning = true
+	for child in %powerup_using_container.get_children():
+		%powerup_using_container.remove_child(child)
+		child.queue_free()
+	double_mult = 1
+	for powerup in powerups_loaded:
+		if powerup == "double":
+			double_mult *= 2
+	powerups_loaded = []
 	var done = 0
 	var speed1 = 0.02
 	var speed2 = 0.02
@@ -129,6 +169,22 @@ func spin():
 	var speed4 = 0.02
 	var speed5 = 0.02
 	
+	if 1 in reels_locked:
+		speed1 = 1
+		reels_locked.erase(1)
+	if 2 in reels_locked:
+		speed2 = 1
+		reels_locked.erase(2)
+	if 3 in reels_locked:
+		speed3 = 1
+		reels_locked.erase(3)
+	if 4 in reels_locked:
+		speed4 = 1
+		reels_locked.erase(4)
+	if 5 in reels_locked:
+		speed5 = 1
+		reels_locked.erase(5)
+		
 	for i in range(10000):
 		if speed1 < 1.0:
 			slot1_sprite.play(chosen_icon("-1",luck))
@@ -142,7 +198,7 @@ func spin():
 			slot5_sprite.play(chosen_icon(slot4_sprite.animation,luck))
 			
 		await get_tree().create_timer(0.02).timeout
-		
+
 		if speed1 < 1.0:
 			speed1 += 0.03
 		if speed2 < 1.0:
@@ -156,6 +212,7 @@ func spin():
 		
 		if speed1 >= 1.0 and speed2 >= 1.0 and speed3 >= 1.0 and speed4 >= 1.0 and speed5 >= 1.0:
 			currently_spinning = false
+			higher_ranked = false
 			winning_handler(slot1_sprite.animation,slot2_sprite.animation,slot3_sprite.animation,slot4_sprite.animation,slot5_sprite.animation)
 			if left_till_powerup == 0:
 				left_till_powerup = 11
@@ -164,11 +221,13 @@ func spin():
 func winning_handler(slot1, slot2, slot3, slot4, slot5):
 	var winning_string = winning_calculator(slot1, slot2, slot3, slot4, slot5)
 	if winning_string != "":
-		reward_info_spawner(rewards[winning_string][3], rewards[winning_string][1], rewards[winning_string][2], roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5)))
-		change_stress_by("prize", 1.0)
-		money += roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5))
-		show_lights(true,true,true,true,true)
-	
+		reward_info_spawner(rewards[winning_string][3], rewards[winning_string][1], rewards[winning_string][2], roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5) * double_mult * triple_mult))
+		change_stress_by("prize", 0.3)
+		money += roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5) * double_mult * triple_mult)
+		show_lights("red","red","red","red","red")
+	triple_activated = false
+	triple_mult = 1
+	total_triples = 0
 	if slot3 == "coin":
 		while true:
 			var chosen_coin = randi_range(1,12)
@@ -178,7 +237,31 @@ func winning_handler(slot1, slot2, slot3, slot4, slot5):
 		generate_coin_album()
 		reward_info_spawner("epic", "Silver coin!", "You rolled a coin to add to your collection", 0)
 		change_stress_by("prize", 0.2)
-		money += 0
+	if slot3 in powers["good"]:
+		initialise_powerup(slot3)
+	elif slot3 == "bomb":
+		var took = roundi(money * 0.5)
+		money -= took
+		reward_info_spawner("red", "BOOM...", "Your total money has halfed.", -took)
+	elif slot3 == "snake":
+		var took = roundi(250)
+		money -= took
+		reward_info_spawner("red", "Savage Snake!", "The snake took some of your money.", -took)
+	elif slot3 == "pickpocket":
+		if %powerup_container.get_child_count() > 0:
+			%powerup_container.get_children().pick_random().queue_free()
+			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole a random powerup in your inventory.", 0)
+		else:
+			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole some of your money since you didn't have any powerups.", -100)
+
+func initialise_powerup(slot3):
+	var power_icon = powerup_item_scene.instantiate()
+	%powerup_container.add_child(power_icon)
+	%powerup_container.move_child(power_icon, 0)
+	power_icon.switch_sprite(slot3)
+	power_icon.hovered.connect(on_powerup_hovered)
+	power_icon.unhovered.connect(on_powerup_unhovered)
+	power_icon.used.connect(on_powerup_used)
 
 func _on_spin_button_pressed() -> void:
 	if not currently_spinning and money >= 10:
@@ -203,10 +286,17 @@ func chosen_icon(last_icon, luck):
 	else:
 		rng = randi_range(1,100)
 	if rng == 100:
-		return "coin"
+		var good_bad_coin = randi_range(1,3)
+		if good_bad_coin == 1:
+			return "coin"
+		elif good_bad_coin == 2:
+			return powers["bad"].pick_random()
+		else:
+			return powers["good"].pick_random()
+	elif higher_ranked:
+		return str(randi_range(3,jackpots+5))
 	else:
 		return str(randi_range(1,jackpots+2))
-
 func _on_popup_close_pressed() -> void:
 	popup.hide()
 
@@ -261,6 +351,10 @@ func winning_calculator(slot1, slot2, slot3, slot4, slot5):
 	var amounts = counts.values()
 	amounts.sort()
 	amounts.reverse()
+	
+	if triple_activated and amounts[0] >= 3:
+		triple_mult = pow(3, total_triples)
+		
 	if amounts == [5]:
 		jackpots += 1
 		if slot1 == "1":
@@ -296,3 +390,109 @@ func winning_calculator(slot1, slot2, slot3, slot4, slot5):
 	elif amounts == [2,1,1,1]:
 		return "pair"
 	return ""
+
+
+func _on_auto_button_toggled(toggled_on: bool) -> void:
+	while %AutoButton.button_pressed:
+		if not currently_spinning and money >= 15:
+			lever_ping_pong()
+			money -= 15
+			spin()
+		
+		await get_tree().create_timer(1.0).timeout
+
+func on_powerup_hovered(power_name, item_rect):
+	tooltip_title.text = power_name.capitalize()
+	tooltip_description.text = power_descriptions[power_name]
+	tooltip.show()
+
+	var x = item_rect.end.x + 8
+	var y = item_rect.position.y
+	if x + tooltip.size.x > get_viewport_rect().size.x:
+		x = item_rect.position.x - tooltip.size.x - 15
+
+	tooltip.global_position = Vector2(x, y)
+
+func on_powerup_unhovered():
+	tooltip.hide()
+
+func on_powerup_used(powerup_item):
+	if powerup_item.get_node("sprites").animation == "lock" or powerup_item.get_node("sprites").animation == "recycle":
+		await select_reel(powerup_item.get_node("sprites").animation)
+	if powerup_item.get_node("sprites").animation == "swap":
+		powerup_item.queue_free()
+		initialise_powerup(powers["good"].pick_random())
+	if powerup_item.get_node("sprites").animation == "eleven":
+		left_till_powerup = 1
+	if powerup_item.get_node("sprites").animation == "triple":
+		triple_activated = true
+		total_triples += 1
+	if powerup_item.get_node("sprites").animation == "upgrade":
+		higher_ranked = true
+	powerups_loaded.append(str(powerup_item.get_node("sprites").animation))
+	var mini_icon = mini_icon_scene.instantiate()
+	mini_icon.get_node("sprite").animation = str(powerup_item.get_node("sprites").animation)
+	%powerup_using_container.add_child(mini_icon)
+	powerup_item.queue_free()
+
+func select_reel(type):
+	if type == "lock":
+		selected_to_lock = []
+		%select_focus.show()
+		show_lights("h","h","h","h","h")
+		select_lock = true
+	elif type == "recycle":
+		if not("recycle" in powerups_loaded):
+			reels_locked = [1,2,3,4,5]
+		select_reroll = true
+		%select_focus.show()
+		show_lights("h","h","h","h","h")
+
+func _on_slot_1_select_pressed() -> void:
+	if select_lock:
+		selected_to_lock.append(1)
+		show_lights("blue","h","h","h","h")
+	elif select_reroll:
+		reels_locked.erase(1)
+		show_lights("blue","h","h","h","h")
+
+func _on_slot_2_select_pressed() -> void:
+	if select_lock:
+		selected_to_lock.append(2)
+		show_lights("h","blue","h","h","h")
+	elif select_reroll:
+		reels_locked.erase(2)
+		show_lights("h","blue","h","h","h")
+
+func _on_slot_3_select_pressed() -> void:
+	if select_lock:
+		selected_to_lock.append(3)
+		show_lights("h","h","blue","h","h")
+	elif select_reroll:
+		reels_locked.erase(3)
+		show_lights("h","h","blue","h","h")
+
+func _on_slot_4_select_pressed() -> void:
+	if select_lock:
+		selected_to_lock.append(4)
+		show_lights("h","h","h","blue","h")
+	elif select_reroll:
+		reels_locked.erase(4)
+		show_lights("h","h","h","blue","h")
+
+func _on_slot_5_select_pressed() -> void:
+	if select_lock:
+		selected_to_lock.append(5)
+		show_lights("h","h","h","h","blue")
+	elif select_reroll:
+		reels_locked.erase(5)
+		show_lights("h","h","h","h","blue")
+
+func _on_confirm_lock_pressed() -> void:
+	if select_lock and len(selected_to_lock) > 0:
+		%select_focus.hide()
+		select_lock = false
+		reels_locked.append(selected_to_lock[-1])
+	elif select_reroll and len(reels_locked) < 5:
+		%select_focus.hide()
+		select_reroll = false

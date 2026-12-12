@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://v7bx01d4kttj"]
+
+[ext_resource type="Texture2D" uid="uid://ddjlkt0fgw0fm" path="res://assets/powerup_mini.png" id="1_tb6b0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqxvg"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(0, 0, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayadb"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(4, 0, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5fmb"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(1, 0, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pidx6"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(2, 0, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjona"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(3, 0, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fp8e"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(5, 0, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1o2v"]
+atlas = ExtResource("1_tb6b0")
+region = Rect2(6, 0, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7bd6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqxvg")
+}],
+"loop": 1,
+"name": &"double",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayadb")
+}],
+"loop": 1,
+"name": &"eleven",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5fmb")
+}],
+"loop": 1,
+"name": &"lock",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pidx6")
+}],
+"loop": 1,
+"name": &"recycle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjona")
+}],
+"loop": 1,
+"name": &"swap",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fp8e")
+}],
+"loop": 1,
+"name": &"triple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1o2v")
+}],
+"loop": 1,
+"name": &"upgrade",
+"speed": 5.0
+}]
+
+[node name="PowerupUsingItem" type="Control" unique_id=1060437943]
+custom_minimum_size = Vector2(4, 4)
+custom_maximum_size = Vector2(4, 4)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1148.0
+offset_bottom = -644.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=641773443]
+position = Vector2(2, 2)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_s7bd6")
+animation = &"double"

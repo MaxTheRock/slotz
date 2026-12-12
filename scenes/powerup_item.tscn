@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://cg4pk620jev10"]
+
+[ext_resource type="Texture2D" uid="uid://iw301n5t3fg6" path="res://assets/powers.png" id="1_8fifc"]
+[ext_resource type="Script" uid="uid://uubgjr7axjpt" path="res://scripts/powerup_item.gd" id="1_elxwm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_elxwm"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lb7a6"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63p7o"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuihs"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmbkc"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iscux"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvc2k"]
+atlas = ExtResource("1_8fifc")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7bd6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_elxwm")
+}],
+"loop": 1,
+"name": &"double",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lb7a6")
+}],
+"loop": 1,
+"name": &"eleven",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63p7o")
+}],
+"loop": 1,
+"name": &"lock",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yuihs")
+}],
+"loop": 1,
+"name": &"recycle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmbkc")
+}],
+"loop": 1,
+"name": &"swap",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iscux")
+}],
+"loop": 1,
+"name": &"triple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvc2k")
+}],
+"loop": 1,
+"name": &"upgrade",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s7bd6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lb7a6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_elxwm"]
+
+[node name="PowerupItem" type="Control" unique_id=711143346]
+custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 64)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1025.0
+offset_bottom = -520.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_elxwm")
+
+[node name="sprites" type="AnimatedSprite2D" parent="." unique_id=1114254845]
+position = Vector2(54, 52)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_s7bd6")
+animation = &"upgrade"
+
+[node name="Button" type="Button" parent="." unique_id=1681473266]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 106.0
+offset_bottom = 109.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_s7bd6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_lb7a6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_elxwm")
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
