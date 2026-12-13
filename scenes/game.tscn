@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" uid="uid://es6jq3dpny0v" path="res://assets/auto_button_2.png" id="22_e1j6l"]
 [ext_resource type="Texture2D" uid="uid://dwr2dhca63y1t" path="res://assets/powerup_template.png" id="27_qnb83"]
 [ext_resource type="Texture2D" uid="uid://bnodp7yl6gmos" path="res://assets/falling_assets/1.png" id="28_sww3w"]
+[ext_resource type="AudioStream" uid="uid://ccy7vg3umwwh6" path="res://audio/sfx/crank.mp3" id="29_sgl2t"]
+[ext_resource type="AudioStream" uid="uid://3jerwbshue8a" path="res://audio/sfx/spin.mp3" id="30_qouja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ir15t"]
 atlas = ExtResource("4_iywne")
@@ -429,6 +431,9 @@ shader_parameter/wrap = 0.0
 bg_color = Color(0.8175212, 0.81752133, 0.8175211, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_awad2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7bd6"]
+bg_color = Color(0.13, 0.13, 0.13, 0.7294118)
 
 [node name="Game" type="Control" unique_id=1685610219]
 layout_mode = 3
@@ -966,6 +971,135 @@ angular_velocity_max = 180.0
 scale_amount_min = 4.0
 scale_amount_max = 4.0
 
+[node name="overlay_screens" type="Control" parent="." unique_id=720918031]
+unique_name_in_owner = true
+visible = false
+z_index = 200
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="win" type="Control" parent="overlay_screens" unique_id=718842331]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="PanelContainer" parent="overlay_screens/win" unique_id=1409669726]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s7bd6")
+
+[node name="Label" type="Label" parent="overlay_screens/win" unique_id=487710624]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 142.0
+offset_right = 1153.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(0, 0.9989194, 0.012883639, 1)
+theme_override_colors/font_outline_color = Color(0.10785956, 0.2727231, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 100
+text = "You win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="score_label" type="Label" parent="overlay_screens/win" unique_id=1138272177]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 265.0
+offset_right = 500.0
+offset_bottom = 299.0
+theme_override_font_sizes/font_size = 25
+text = "Score: 000"
+
+[node name="back" type="Button" parent="overlay_screens/win" unique_id=1249379193]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 449.0
+offset_right = 546.0
+offset_bottom = 539.0
+theme_override_font_sizes/font_size = 20
+text = "Back to main menu"
+
+[node name="playing" type="Button" parent="overlay_screens/win" unique_id=5854400]
+layout_mode = 0
+offset_left = 598.0
+offset_top = 452.0
+offset_right = 875.0
+offset_bottom = 542.0
+theme_override_font_sizes/font_size = 20
+text = "Keep playing"
+
+[node name="lose" type="Control" parent="overlay_screens" unique_id=408330351]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="PanelContainer" parent="overlay_screens/lose" unique_id=935102327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s7bd6")
+
+[node name="Label" type="Label" parent="overlay_screens/lose" unique_id=1578522401]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 142.0
+offset_right = 1153.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.026999993, 0.026999993, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 100
+text = "You lose :("
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="score_label" type="Label" parent="overlay_screens/lose" unique_id=1818615655]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 265.0
+offset_right = 500.0
+offset_bottom = 299.0
+theme_override_font_sizes/font_size = 25
+text = "Score: 000"
+
+[node name="back" type="Button" parent="overlay_screens/lose" unique_id=91454933]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 448.0
+offset_right = 696.0
+offset_bottom = 538.0
+theme_override_font_sizes/font_size = 20
+text = "Back to main menu"
+
+[node name="SFX_Player_crank" type="AudioStreamPlayer2D" parent="." unique_id=1046912445]
+stream = ExtResource("29_sgl2t")
+
+[node name="SFX_Player_spin" type="AudioStreamPlayer2D" parent="." unique_id=769289873]
+stream = ExtResource("30_qouja")
+volume_db = -12.201
+
 [connection signal="timeout" from="StressTimer" to="." method="_on_stress_timer_timeout"]
 [connection signal="toggled" from="Slot/SlotControl/AutoButton" to="." method="_on_auto_button_toggled"]
 [connection signal="pressed" from="Slot/SlotControl/spin_button" to="." method="_on_spin_button_pressed"]
@@ -977,3 +1111,6 @@ scale_amount_max = 4.0
 [connection signal="pressed" from="Slot/SlotControl/select_focus/confirm_lock" to="." method="_on_confirm_lock_pressed"]
 [connection signal="pressed" from="coin_base/Control/popup_close" to="." method="_on_popup_close_pressed"]
 [connection signal="pressed" from="popup_button" to="." method="_on_popup_button_pressed"]
+[connection signal="pressed" from="overlay_screens/win/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="overlay_screens/win/playing" to="." method="_on_playing_pressed"]
+[connection signal="pressed" from="overlay_screens/lose/back" to="." method="_on_back_pressed"]

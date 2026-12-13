@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://dryf7fmft32fy" path="res://scripts/coin_grid_item.gd" id="1_4s2qb"]
 [ext_resource type="Texture2D" uid="uid://bcxoycryuxdxt" path="res://assets/coins.png" id="2_mt27d"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sww3w"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4s2qb"]
+bg_color = Color(0.1, 0.1, 0.1, 0.10980392)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_abnnj"]
 atlas = ExtResource("2_mt27d")
 region = Rect2(384, 0, 32, 32)
@@ -180,6 +186,7 @@ script = ExtResource("1_4s2qb")
 layout_mode = 0
 offset_right = 95.4
 offset_bottom = 132.8
+theme_override_styles/panel = SubResource("StyleBoxFlat_sww3w")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=476368940]
 layout_mode = 2
@@ -187,6 +194,7 @@ layout_mode = 2
 [node name="title" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=1018125229]
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4s2qb")
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/title" unique_id=175368497]
 layout_mode = 2
@@ -197,6 +205,7 @@ vertical_alignment = 1
 [node name="image" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=1751931783]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4s2qb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/VBoxContainer/image" unique_id=343519640]
 position = Vector2(46.999977, 36)
@@ -207,6 +216,7 @@ animation = &"0"
 [node name="rarety" type="PanelContainer" parent="PanelContainer/VBoxContainer" unique_id=943329856]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_4s2qb")
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/rarety" unique_id=1561789138]
 layout_mode = 2

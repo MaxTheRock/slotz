@@ -24,8 +24,14 @@ extends Control
 @onready var tooltip_title = %tooltip_title
 @onready var tooltip_description = %tooltip_description
 @onready var particle_emiter = $CPUParticles2D
+@onready var win_screen = %win
+@onready var lose_screen = %lose
+@onready var overlay_screens = %overlay_screens
+@onready var sfx_player_crank = $SFX_Player_crank
+@onready var sfx_player_spin = $SFX_Player_spin
 
 var playing = false
+var score = 0
 var money = 100
 var currently_spinning = false
 var jackpots = 0
@@ -45,6 +51,9 @@ var reels_locked = []
 var total_triples = 0
 var higher_ranked = false
 var take_per_turn = 10
+var state = ""
+var keep_playing = false
+var spins = 0
 var coins = {
 	1: ["Mystery", 0.5],
 	2: ["JAM", 0.5],
@@ -72,6 +81,16 @@ var icon_values = {
 	"9": 7.0,
 	"10": 9.0,
 	"coin": 5.0,
+	"double": 1.1,
+	"lock": 1.1,
+	"recycle": 1.1,
+	"swap": 1.1,
+	"eleven": 1.1,
+	"triple": 1.1,
+	"upgrade": 1.1,
+	"bomb": 1.1,
+	"snake": 1.1,
+	"pickpocket": 1.1,
 }
 
 var powers = {
@@ -123,16 +142,14 @@ func show_lights(_1,_2,_3,_4,_5):
 	light5.play(_5)
 
 func _ready():
-	particle_emiter.hide()
-	%select_focus.hide()
-	hide_lights()
-	MusicManager.set_music_state(1, 0)
-	popup.hide()
-	generate_coin_album()
-	crank_bar.value = (11 - left_till_powerup) * 10 - 5
-	tooltip.hide()
+	reset()
 
 func _process(delta: float) -> void:
+	score = roundi(1 * ((spins)/10) + (jackpots * 10))
+	if money < take_per_turn and not currently_spinning:
+		lose()
+	if len(unlocked_coins) > 11 and not keep_playing:
+		win()
 	if playing:
 		show()
 	else:
@@ -144,7 +161,7 @@ func generate_coin_album():
 	for child in coins_grid.get_children():
 		coins_grid.remove_child(child)
 		child.queue_free()
-	for i in 12:
+	for i in range (1,13):
 		var item = coin_item_scene.instantiate()
 		coins_grid.add_child(item)
 		if i in unlocked_coins:
@@ -158,8 +175,12 @@ func generate_coin_album():
 	luck_mult_label.text = "Luck multiplier: x" + str(luck)
 
 func spin():
+	sfx_player_crank.play()
+	sfx_player_spin.play()
+	spawn_money_popup(take_per_turn)
+	spins += 1
 	hide_lights()
-	change_stress_by("click", 0.5)
+	change_stress_by("click", 0.1)
 	left_till_powerup -= 1
 	currently_spinning = true
 	for child in %powerup_using_container.get_children():
@@ -219,11 +240,12 @@ func spin():
 			speed5 += 0.0075
 		
 		if speed1 >= 1.0 and speed2 >= 1.0 and speed3 >= 1.0 and speed4 >= 1.0 and speed5 >= 1.0:
+			sfx_player_spin.stop()
 			currently_spinning = false
 			higher_ranked = false
 			winning_handler(slot1_sprite.animation,slot2_sprite.animation,slot3_sprite.animation,slot4_sprite.animation,slot5_sprite.animation)
 			if left_till_powerup == 0:
-				take_per_turn = roundi(take_per_turn * 1.1)
+				take_per_turn = roundi(take_per_turn * 1.3)
 				left_till_powerup = 11
 			break
 
@@ -231,21 +253,20 @@ func winning_handler(slot1, slot2, slot3, slot4, slot5):
 	var winning_string = winning_calculator(slot1, slot2, slot3, slot4, slot5)
 	if winning_string != "":
 		reward_info_spawner(rewards[winning_string][3], rewards[winning_string][1], rewards[winning_string][2], roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5) * double_mult * triple_mult))
-		change_stress_by("prize", 0.3)
+		change_stress_by("prize", 0.1)
 		money += roundi(rewards[winning_string][0] * most_valuable_slot_mult(slot1,slot2,slot3,slot4,slot5) * double_mult * triple_mult)
 		show_lights("red","red","red","red","red")
 	triple_activated = false
 	triple_mult = 1
 	total_triples = 0
-	if slot3 == "coin":
-		while true:
-			var chosen_coin = randi_range(1,12)
-			if not(chosen_coin in unlocked_coins):
-				unlocked_coins.append(randi_range(1,12))
-				break
+	if slot3 == "coin" and len(unlocked_coins) < 12:
+		var chosen_coin = randi_range(1,12)
+		while chosen_coin in unlocked_coins:
+			chosen_coin = randi_range(1,12)
+		unlocked_coins.append(chosen_coin)
 		generate_coin_album()
 		reward_info_spawner("epic", "Silver coin!", "You rolled a coin to add to your collection", 0)
-		change_stress_by("prize", 0.2)
+		change_stress_by("prize", 0.1)
 	if slot3 in powers["good"]:
 		initialise_powerup(slot3)
 	elif slot3 == "bomb":
@@ -262,6 +283,7 @@ func winning_handler(slot1, slot2, slot3, slot4, slot5):
 			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole a random powerup in your inventory.", 0)
 		else:
 			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole some of your money since you didn't have any powerups.", -500)
+			money -= 500
 
 func initialise_powerup(slot3):
 	var power_icon = powerup_item_scene.instantiate()
@@ -273,7 +295,7 @@ func initialise_powerup(slot3):
 	power_icon.used.connect(on_powerup_used)
 
 func _on_spin_button_pressed() -> void:
-	if not currently_spinning and money >= take_per_turn:
+	if not currently_spinning and money >= take_per_turn and state == "":
 		lever_ping_pong()
 		money -= take_per_turn
 		spin()
@@ -293,9 +315,9 @@ func chosen_icon(last_icon, luck):
 	if left_till_powerup == 0:
 		rng = randi_range(99,100)
 	else:
-		rng = randi_range(67,100)
+		rng = randi_range(95,100)
 	if rng == 100:
-		var good_bad_coin = randi_range(1,3)
+		var good_bad_coin = randi_range(1,4)
 		if good_bad_coin == 1:
 			return "coin"
 		elif good_bad_coin == 2:
@@ -303,9 +325,9 @@ func chosen_icon(last_icon, luck):
 		else:
 			return powers["good"].pick_random()
 	elif higher_ranked:
-		return str(randi_range(3,jackpots+5))
+		return str(randi_range(3, mini(jackpots + 5, 10)))
 	else:
-		return str(randi_range(1,jackpots+2))
+		return str(randi_range(1, mini(jackpots + 2, 10)))
 func _on_popup_close_pressed() -> void:
 	popup.hide()
 
@@ -330,9 +352,9 @@ func change_stress_by(type, value):
 
 func _on_stress_timer_timeout() -> void:
 	if click_stress > 0:
-		change_stress_by("click", -0.01)
+		change_stress_by("click", -0.005)
 	if prize_stress > 0:
-		change_stress_by("prize", -0.01)
+		change_stress_by("prize", -0.005)
 
 func lever_ping_pong():
 	%slotsprite.play("default")
@@ -404,7 +426,7 @@ func winning_calculator(slot1, slot2, slot3, slot4, slot5):
 
 func _on_auto_button_toggled(toggled_on: bool) -> void:
 	while %AutoButton.button_pressed:
-		if not currently_spinning and money >= 15:
+		if not currently_spinning and money >= roundi(take_per_turn * 1.5) and state == "":
 			lever_ping_pong()
 			money -= roundi(take_per_turn * 1.5)
 			spin()
@@ -512,3 +534,98 @@ func jackpot_animation(type):
 	particle_emiter.show()
 	await get_tree().create_timer(5.0).timeout
 	particle_emiter.hide()
+
+func win():
+	state = "win"
+	overlay_screens.show()
+	lose_screen.hide()
+	win_screen.show()
+	win_screen.get_node("score_label").text = "Score: " + str(score)
+
+func lose():
+	state = "lose"
+	overlay_screens.show()
+	win_screen.hide()
+	lose_screen.show()
+	lose_screen.get_node("score_label").text = "Score: " + str(score)
+	
+func reset():
+	for child in reward_notice_container.get_children():
+		child.queue_free()
+	overlay_screens.hide()
+	win_screen.hide()
+	lose_screen.hide()
+	particle_emiter.hide()
+	%select_focus.hide()
+	hide_lights()
+	MusicManager.set_music_state(1, 0)
+	popup.hide()
+	generate_coin_album()
+	crank_bar.value = (11 - left_till_powerup) * 10 - 5
+	tooltip.hide()
+	playing = false
+	money = 100
+	currently_spinning = false
+	jackpots = 0
+	click_stress = 0.0
+	prize_stress = 0.0
+	left_till_powerup = 11
+	luck = 1
+	unlocked_coins = []
+	generate_coin_album()
+	powerups_loaded = []
+	double_mult = 1
+	triple_mult = 1
+	triple_activated = false
+	select_lock = false
+	select_reroll = false
+	selected_to_lock = []
+	reels_locked = []
+	total_triples = 0
+	higher_ranked = false
+	take_per_turn = 10
+	state = ""
+	keep_playing = false
+	score = 0
+	spins = 0
+
+func _on_back_pressed() -> void:
+	reset()
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+func _on_playing_pressed() -> void:
+	keep_playing = true
+	state = ""
+	overlay_screens.hide()
+	lose_screen.hide()
+	win_screen.hide()
+
+func spawn_money_popup(amount, color = Color.RED):
+	var label = Label.new()
+	if color == Color.RED:
+		label.text = "-$" + str(amount)
+	else:
+		label.text = "+$" + str(amount)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_font_size_override("font_size", 32)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.z_index = 100
+	add_child(label)
+
+	label.global_position = money_label.global_position
+	var start_x = label.position.x
+	var start_y = label.position.y
+
+	var tween = create_tween()
+	tween.set_parallel(true)
+
+	tween.tween_property(label, "position:x", start_x + randf_range(-120, 120), 1.0)
+
+	tween.tween_property(label, "position:y", start_y - 60, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", start_y + 120, 0.7).set_delay(0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	tween.tween_property(label, "modulate:a", 0.0, 0.4).set_delay(0.6)
+
+	await tween.finished
+	label.queue_free()
