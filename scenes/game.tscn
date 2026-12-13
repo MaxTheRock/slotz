@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://qaws51pgesve" path="res://assets/auto_button_1.png" id="20_37s47"]
 [ext_resource type="Texture2D" uid="uid://bim2wrvtkf5ty" path="res://assets/auto_button_4.png" id="21_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://es6jq3dpny0v" path="res://assets/auto_button_2.png" id="22_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://dwr2dhca63y1t" path="res://assets/powerup_template.png" id="27_qnb83"]
+[ext_resource type="Texture2D" uid="uid://bnodp7yl6gmos" path="res://assets/falling_assets/1.png" id="28_sww3w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ir15t"]
 atlas = ExtResource("4_iywne")
@@ -426,6 +428,8 @@ shader_parameter/wrap = 0.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
 bg_color = Color(0.8175212, 0.81752133, 0.8175211, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_awad2"]
+
 [node name="Game" type="Control" unique_id=1685610219]
 layout_mode = 3
 anchors_preset = 15
@@ -625,6 +629,7 @@ offset_right = 328.0
 offset_bottom = 281.0
 grow_horizontal = 2
 grow_vertical = 0
+horizontal_scroll_mode = 0
 
 [node name="reward_container" type="VBoxContainer" parent="Slot/SlotControl/ScrollContainer" unique_id=816357852]
 unique_name_in_owner = true
@@ -888,19 +893,31 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="TextureRect" type="TextureRect" parent="powerup_inventory" unique_id=1432465711]
+layout_mode = 1
+offset_left = -102.0
+offset_top = -144.0
+offset_right = -74.0
+offset_bottom = -47.0
+scale = Vector2(4, 4)
+texture = ExtResource("27_qnb83")
+
 [node name="PanelContainer" type="PanelContainer" parent="powerup_inventory" unique_id=1319748060]
 layout_mode = 0
 offset_left = -113.0
 offset_top = -171.0
 offset_right = 40.0
-offset_bottom = 217.0
+offset_bottom = 258.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_awad2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="powerup_inventory/PanelContainer" unique_id=95575335]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="powerup_inventory/PanelContainer/VBoxContainer" unique_id=1141170542]
 layout_mode = 2
-text = "Powerups!"
+theme_override_colors/font_color = Color(0.13863751, 0.13863748, 0.13863748, 1)
+theme_override_font_sizes/font_size = 20
+text = "Powerups   "
 horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="powerup_inventory/PanelContainer/VBoxContainer" unique_id=1727430209]
@@ -933,6 +950,21 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_alignment = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1027526142]
+visible = false
+position = Vector2(612, -643)
+scale = Vector2(4, 4)
+amount = 50
+texture = ExtResource("28_sww3w")
+lifetime = 2.0
+preprocess = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(200, 0)
+angular_velocity_min = 180.0
+angular_velocity_max = 180.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
 
 [connection signal="timeout" from="StressTimer" to="." method="_on_stress_timer_timeout"]
 [connection signal="toggled" from="Slot/SlotControl/AutoButton" to="." method="_on_auto_button_toggled"]

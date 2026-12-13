@@ -23,7 +23,9 @@ extends Control
 @onready var tooltip = %tooltip
 @onready var tooltip_title = %tooltip_title
 @onready var tooltip_description = %tooltip_description
+@onready var particle_emiter = $CPUParticles2D
 
+var playing = false
 var money = 100
 var currently_spinning = false
 var jackpots = 0
@@ -42,6 +44,7 @@ var selected_to_lock = []
 var reels_locked = []
 var total_triples = 0
 var higher_ranked = false
+var take_per_turn = 10
 var coins = {
 	1: ["Mystery", 0.5],
 	2: ["JAM", 0.5],
@@ -98,11 +101,11 @@ var rewards = {
 	"sevens_jackpot": [100, "Classic Win!", "Five seven's in a row.", "mythic"],
 	"spades_jackpot": [100, "Flush!", "Five spades in a row.", "mythic"],
 	"coins_jackpot": [100, "Collector's Wish!", "Five coins in a row.", "mythic"],
-	"four_of_a_kind": [30, "Four of a kind", "Four of the same icon.", "uncommon"],
-	"full_house": [12, "Full house", "Three of the same icon with two of the same icon.", "uncommon"],
-	"three_of_a_kind": [7, "Three of a kind", "Three of the same icon.", "uncommon"],
-	"two_pair": [5, "Two pair", "Two pairs of icons.", "common"],
-	"pair": [1, "Pair", "One pair of icons.", "common"],
+	"four_of_a_kind": [50, "Four of a kind", "Four of the same icon.", "uncommon"],
+	"full_house": [35, "Full house", "Three of the same icon with two of the same icon.", "uncommon"],
+	"three_of_a_kind": [15, "Three of a kind", "Three of the same icon.", "uncommon"],
+	"two_pair": [8, "Two pair", "Two pairs of icons.", "common"],
+	"pair": [4, "Pair", "One pair of icons.", "common"],
 }
 
 func hide_lights():
@@ -120,6 +123,7 @@ func show_lights(_1,_2,_3,_4,_5):
 	light5.play(_5)
 
 func _ready():
+	particle_emiter.hide()
 	%select_focus.hide()
 	hide_lights()
 	MusicManager.set_music_state(1, 0)
@@ -129,6 +133,10 @@ func _ready():
 	tooltip.hide()
 
 func _process(delta: float) -> void:
+	if playing:
+		show()
+	else:
+		hide()
 	money_label.text = "Money: $%s" % money
 	crank_bar.value = (11 - left_till_powerup) * 10 - 5
 
@@ -215,6 +223,7 @@ func spin():
 			higher_ranked = false
 			winning_handler(slot1_sprite.animation,slot2_sprite.animation,slot3_sprite.animation,slot4_sprite.animation,slot5_sprite.animation)
 			if left_till_powerup == 0:
+				take_per_turn = roundi(take_per_turn * 1.1)
 				left_till_powerup = 11
 			break
 
@@ -252,7 +261,7 @@ func winning_handler(slot1, slot2, slot3, slot4, slot5):
 			%powerup_container.get_children().pick_random().queue_free()
 			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole a random powerup in your inventory.", 0)
 		else:
-			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole some of your money since you didn't have any powerups.", -100)
+			reward_info_spawner("red", "Pickpocketing Pirate!", "The theif stole some of your money since you didn't have any powerups.", -500)
 
 func initialise_powerup(slot3):
 	var power_icon = powerup_item_scene.instantiate()
@@ -264,9 +273,9 @@ func initialise_powerup(slot3):
 	power_icon.used.connect(on_powerup_used)
 
 func _on_spin_button_pressed() -> void:
-	if not currently_spinning and money >= 10:
+	if not currently_spinning and money >= take_per_turn:
 		lever_ping_pong()
-		money -= 10
+		money -= take_per_turn
 		spin()
 
 func _on_popup_button_pressed() -> void:
@@ -282,9 +291,9 @@ func chosen_icon(last_icon, luck):
 		return last_icon
 	var rng
 	if left_till_powerup == 0:
-		rng = randi_range(95,100)
+		rng = randi_range(99,100)
 	else:
-		rng = randi_range(1,100)
+		rng = randi_range(67,100)
 	if rng == 100:
 		var good_bad_coin = randi_range(1,3)
 		if good_bad_coin == 1:
@@ -356,6 +365,7 @@ func winning_calculator(slot1, slot2, slot3, slot4, slot5):
 		triple_mult = pow(3, total_triples)
 		
 	if amounts == [5]:
+		jackpot_animation(slot1)
 		jackpots += 1
 		if slot1 == "1":
 			return "strawberry_jackpot"
@@ -396,7 +406,7 @@ func _on_auto_button_toggled(toggled_on: bool) -> void:
 	while %AutoButton.button_pressed:
 		if not currently_spinning and money >= 15:
 			lever_ping_pong()
-			money -= 15
+			money -= roundi(take_per_turn * 1.5)
 			spin()
 		
 		await get_tree().create_timer(1.0).timeout
@@ -496,3 +506,9 @@ func _on_confirm_lock_pressed() -> void:
 	elif select_reroll and len(reels_locked) < 5:
 		%select_focus.hide()
 		select_reroll = false
+
+func jackpot_animation(type):
+	particle_emiter.texture = load("res://assets/falling_assets/" + type + ".png")
+	particle_emiter.show()
+	await get_tree().create_timer(5.0).timeout
+	particle_emiter.hide()
