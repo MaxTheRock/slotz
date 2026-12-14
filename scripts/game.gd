@@ -54,6 +54,7 @@ var take_per_turn = 10
 var state = ""
 var keep_playing = false
 var spins = 0
+var powerups_used = 0
 var coins = {
 	1: ["Mystery", 0.5],
 	2: ["JAM", 0.5],
@@ -145,7 +146,7 @@ func _ready():
 	reset()
 
 func _process(delta: float) -> void:
-	score = roundi(1 * ((spins)/10) + (jackpots * 10))
+	score = roundi((spins*10) + (jackpots*100) + (powerups_used*1000) * (len(unlocked_coins) * 10))
 	if money < take_per_turn and not currently_spinning:
 		lose()
 	if len(unlocked_coins) > 11 and not keep_playing:
@@ -449,6 +450,7 @@ func on_powerup_unhovered():
 	tooltip.hide()
 
 func on_powerup_used(powerup_item):
+	powerups_used += 1
 	if powerup_item.get_node("sprites").animation == "lock" or powerup_item.get_node("sprites").animation == "recycle":
 		await select_reel(powerup_item.get_node("sprites").animation)
 	if powerup_item.get_node("sprites").animation == "swap":
@@ -588,6 +590,8 @@ func reset():
 	keep_playing = false
 	score = 0
 	spins = 0
+	powerups_used = 0
+	%AutoButton.button_pressed = false
 
 func _on_back_pressed() -> void:
 	reset()

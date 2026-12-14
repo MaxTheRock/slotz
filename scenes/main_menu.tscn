@@ -20,9 +20,6 @@ bg_color = Color(1, 1, 1, 0.5803922)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
 bg_color = Color(1, 1, 1, 0.2627451)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa1go"]
-bg_color = Color(1, 1, 1, 0.5803922)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbmy8"]
 bg_color = Color(1, 1, 1, 0.5803922)
 
@@ -100,16 +97,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8ln24")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rtw2f")
 text = "Play"
 
-[node name="credits_button" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1990731074]
-custom_minimum_size = Vector2(0, 75)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
-theme_override_colors/font_hover_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_wu84c")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_oa1go")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rtw2f")
-text = "Credits"
-
 [node name="quit_button" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1198958112]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
@@ -121,5 +108,4 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_rtw2f")
 text = "Quit"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/play_button" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/credits_button" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]

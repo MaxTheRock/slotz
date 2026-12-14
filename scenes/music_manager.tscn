@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://st67j5c35567"]
 
-[ext_resource type="AudioStream" uid="uid://cpcil01q5cy7x" path="res://audio/music/s_drums.wav" id="1_p07gy"]
-[ext_resource type="AudioStream" uid="uid://c5nxmunhpmvd4" path="res://audio/music/m_drums.wav" id="2_fb0y8"]
-[ext_resource type="AudioStream" uid="uid://7ya3b5gs75ae" path="res://audio/music/h_drums.wav" id="3_fkbch"]
-[ext_resource type="AudioStream" uid="uid://py5gqga3yvv2" path="res://audio/music/s_bass.wav" id="4_r6agn"]
-[ext_resource type="AudioStream" uid="uid://bigqdvdx5pgrl" path="res://audio/music/m_bass.wav" id="5_suxwa"]
-[ext_resource type="AudioStream" uid="uid://bw6sd3hy8hx1e" path="res://audio/music/h_bass.wav" id="6_r5t12"]
-[ext_resource type="AudioStream" uid="uid://dp44wl7a1rk3v" path="res://audio/music/s_chords.wav" id="7_l62sp"]
-[ext_resource type="AudioStream" uid="uid://7kc2xp2x11xj" path="res://audio/music/m_chords.wav" id="8_oxtdo"]
+[ext_resource type="AudioStream" uid="uid://dqvejypjqa5w6" path="res://audio/music/s_drums.wav" id="1_p07gy"]
+[ext_resource type="AudioStream" uid="uid://c56hwjs5amkij" path="res://audio/music/m_drums.wav" id="2_fb0y8"]
+[ext_resource type="AudioStream" uid="uid://cc6y7fihcgk2e" path="res://audio/music/h_drums.wav" id="3_fkbch"]
+[ext_resource type="AudioStream" uid="uid://c8ahun4ebb2kc" path="res://audio/music/s_bass.wav" id="4_r6agn"]
+[ext_resource type="AudioStream" uid="uid://duby81sst8f3i" path="res://audio/music/m_bass.wav" id="5_suxwa"]
+[ext_resource type="AudioStream" uid="uid://cd8navuq380i2" path="res://audio/music/h_bass.wav" id="6_r5t12"]
+[ext_resource type="AudioStream" uid="uid://bc0i7k0hhtac8" path="res://audio/music/s_chords.wav" id="7_l62sp"]
+[ext_resource type="AudioStream" uid="uid://dc12avwb7e3wa" path="res://audio/music/m_chords.wav" id="8_oxtdo"]
 [ext_resource type="Script" uid="uid://dsaf0d5cqflxs" path="res://scripts/music_manager.gd" id="9_fb0y8"]
-[ext_resource type="AudioStream" uid="uid://ex64skpeddv3" path="res://audio/music/h_chords.wav" id="9_fkbch"]
+[ext_resource type="AudioStream" uid="uid://b1fpwvaxqc0lh" path="res://audio/music/h_chords.wav" id="9_fkbch"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_s7bd6"]
 stream_count = 9
@@ -34,4 +34,5 @@ stream_8/volume = 0.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=213896536]
 stream = SubResource("AudioStreamSynchronized_s7bd6")
+volume_db = 24.0
 script = ExtResource("9_fb0y8")

@@ -13,7 +13,8 @@ config_version=5
 config/name="Slotz!"
 run/main_scene="uid://c1rtn3o7ylw8l"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.7602972, 0.76029724, 0.7602972, 1)
+config/icon="uid://ber3bse3f7nd"
 
 [autoload]
 
